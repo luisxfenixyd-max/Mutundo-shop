@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Utilizador registado no Mutundo Shop (comprador ou vendedor).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["buyer", "seller"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "name", "email", "accountType", "status", "createdAt", "updatedAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Loja digital de um comerciante da Praça do Mutundo ou de Angola.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "description": { "type": "string" },
+        "logoURL": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "province": { "type": "string" },
+        "municipality": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "market": { "type": "string" },
+        "stallReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "demoSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerId", "storeName", "description", "phone", "whatsapp", "province", "municipality", "neighborhood", "market", "status", "demoSample", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produto publicado por uma loja no marketplace Mutundo Shop.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "storeId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "sellerPhotoURL": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "integer" },
+        "condition": { "type": "string", "enum": ["new", "used"] },
+        "quantity": { "type": "integer" },
+        "images": { "type": "array" },
+        "province": { "type": "string" },
+        "municipality": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "market": { "type": "string" },
+        "stallReference": { "type": "string" },
+        "location": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "status": { "type": "string", "enum": ["available", "sold_out", "suspended"] },
+        "demoSample": { "type": "boolean" },
+        "views": { "type": "integer" },
+        "favoritesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["sellerId", "storeId", "storeName", "name", "description", "category", "price", "condition", "quantity", "images", "province", "municipality", "market", "location", "whatsapp", "status", "demoSample", "views", "favoritesCount", "createdAt", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Produto guardado nos favoritos de um comprador.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "productId", "createdAt"]
+    },
+    "VisitedStore": {
+      "title": "VisitedStore",
+      "description": "Registo de loja visitada pelo comprador.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "logoURL": { "type": "string" },
+        "location": { "type": "string" },
+        "visitedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["storeId", "storeName", "location", "visitedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Perfis privados dos utilizadores autenticados."
+    },
+    "/users/{userId}/visitedStores/{storeId}": {
+      "schema": { "$ref": "#/entities/VisitedStore" },
+      "description": "Lojas visitadas recentemente por um comprador."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Lojas públicas dos comerciantes."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Produtos publicados pelos vendedores."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Produtos favoritos dos compradores."
+    }
+  }
+}

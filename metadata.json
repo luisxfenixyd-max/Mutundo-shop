@@ -1,0 +1,6 @@
+{
+  "name": "Mutundo Shop",
+  "description": "Marketplace digital da Praça do Mutundo, Lubango, Huíla, Angola. Lojas locais, produtos em Kwanzas (Kz) e contacto direto via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

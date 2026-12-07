@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Mutundo Shop</string>
+    <string name="app_slogan">O melhor mercado digital angolano.</string>
+    <string name="hero_headline">Encontra tudo no Mutundo, sem sair de casa.</string>
+    <string name="hero_subtitle">Praça do Mutundo • Lubango, Huíla, Angola</string>
+    <string name="btn_explore_products">Explorar produtos</string>
+    <string name="btn_sell_mutundo">Vender no Mutundo</string>
+    <string name="btn_sign_in_google">Entrar com Google</string>
+    <string name="btn_search">Pesquisar</string>
+    <string name="search_hint">Pesquisar produtos no Mutundo…</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_catalog">Catálogo</string>
+    <string name="nav_favorites">Favoritos</string>
+    <string name="nav_seller">Vender</string>
+    <string name="nav_profile">Conta</string>
+    <string name="btn_contact_seller">Contactar vendedor</string>
+    <string name="btn_buy_whatsapp">Comprar pelo WhatsApp</string>
+    <string name="btn_add_favorite">Adicionar aos favoritos</string>
+    <string name="btn_remove_favorite">Remover dos favoritos</string>
+    <string name="btn_publish_product">Publicar produto</string>
+    <string name="btn_back">Voltar</string>
+    <string name="msg_whatsapp_default">Olá! Encontrei o seu produto no Mutundo Shop e gostaria de saber se ainda está disponível.</string>
+    <string name="currency_kz">Kz</string>
+    <string name="label_demo_badge">Exemplo de Demonstração</string>
+    <string name="error_generic">Ocorreu um erro. Tenta novamente.</string>
+</resources>
